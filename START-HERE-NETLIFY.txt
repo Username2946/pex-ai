@@ -1,0 +1,184 @@
+PEX.ai NETLIFY SETUP (DUMB-PROOF VERSION)
+=========================================
+
+Your Netlify site link is only the WEBSITE.
+The AI brain is an API.
+I already added the API file for you.
+
+Where everything is on your computer:
+--------------------------------------
+Folder:
+C:\Users\exgam\OneDrive\Music\Documents\Default Project\pex-ai\
+
+Website files (must be at the TOP of the folder):
+- index.html
+- style.css
+- app.js
+- logo.webp
+
+API brain file (I made this):
+- netlify/functions/pex-chat.js
+
+Netlify settings file (I made this):
+- netlify.toml
+
+Secret API key:
+- NOT a file
+- You paste it inside Netlify settings
+- Never put it in app.js
+
+
+IMPORTANT: IF YOU UPLOADED THE SITE BY DRAGGING IT INTO NETLIFY
+---------------------------------------------------------------
+Netlify drag-and-drop cannot run the API file.
+You must connect the site to GitHub instead.
+Do PART 1 below.
+
+IF YOUR NETLIFY SITE ALREADY SHOWS "Deploys from GitHub"
+--------------------------------------------------------
+Skip PART 1 and go to PART 2.
+
+
+PART 1 - PUT THE SITE ON GITHUB
+-------------------------------
+1. Go to https://github.com/new
+
+2. Make a new repo:
+   - Repository name: pex-ai
+   - Public or Private: either is fine
+   - Click "Create repository"
+
+3. On the new GitHub page, click:
+   "uploading an existing file"
+   (or "Add file" > "Upload files")
+
+4. On your computer, open this folder:
+   C:\Users\exgam\OneDrive\Music\Documents\Default Project\pex-ai\
+
+5. Select EVERYTHING inside that folder:
+   - index.html
+   - style.css
+   - app.js
+   - logo.webp
+   - netlify.toml
+   - the whole "netlify" folder
+   - README.md
+   - START-HERE-NETLIFY.txt
+
+6. Drag everything into GitHub's upload box.
+
+7. At the bottom click:
+   "Commit changes"
+
+8. Go to Netlify:
+   https://app.netlify.com
+
+9. Click:
+   "Add new site" > "Import an existing project"
+
+10. Choose GitHub.
+
+11. Pick the repo named pex-ai.
+
+12. Build settings:
+   - Build command: leave it EMPTY
+   - Publish directory: type a single dot  .
+
+13. Click "Deploy site".
+
+14. Wait until it says Published.
+
+
+PART 2 - GET AN AI KEY
+----------------------
+1. Go to:
+   https://platform.openai.com/api-keys
+
+2. Sign in or make an account.
+
+3. Click:
+   "Create new secret key"
+
+4. Name it:
+   PEX
+
+5. Copy the key.
+   It starts with: sk-
+
+6. Do NOT paste the key into app.js.
+   Do NOT send the key to anyone.
+   If it leaks, delete it and make a new one.
+
+Note: OpenAI API may require credits/payment.
+If it asks for payment and you want a free option, tell me and I will switch the API to a free provider.
+
+
+PART 3 - ADD THE KEY TO NETLIFY
+-------------------------------
+1. Open your site in Netlify.
+
+2. On the left click:
+   "Site configuration"
+
+3. Click:
+   "Environment variables"
+
+4. Click:
+   "Add a variable"
+
+5. Fill it in like this:
+   Key:
+   OPENAI_API_KEY
+
+   Value:
+   paste your sk- key here
+
+6. Click "Save".
+
+7. Optional variable:
+   Key:
+   PEX_MODEL
+
+   Value:
+   gpt-4o-mini
+
+8. Go to:
+   "Deploys"
+
+9. Click:
+   "Trigger deploy" > "Clear cache and deploy site"
+
+
+PART 4 - TEST IT
+----------------
+1. Open your Netlify website URL.
+
+2. Type:
+   Write me a Roblox coin system script
+
+3. Also type:
+   Do you have an API?
+
+   If the API is live, PEX should say YES, it is powered by the hosted PEX API.
+   If PEX says "The hosted API is not connected on this deploy yet", the API is NOT live yet.
+
+4. If PEX gives the old short answers, then one of these is wrong:
+   - the site was not deployed from GitHub
+   - netlify/functions/pex-chat.js is missing
+   - OPENAI_API_KEY is missing
+   - you did not redeploy after adding the key
+
+5. To check, go in Netlify to:
+   "Functions"
+   You should see a function named:
+   pex-chat
+
+   Click it and check the logs if something is broken.
+
+
+WHAT CHANGED IN app.js
+----------------------
+I already connected it to:
+/.netlify/functions/pex-chat
+
+If the API is not ready yet, PEX falls back to the local demo brain so the site still works.
